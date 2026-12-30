@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
-<TS version="2.1" language="es_ES">
+<TS version="2.1" language="pt_BR">
 <context>
     <name>AskSheet</name>
     <message>
@@ -12,22 +12,22 @@
     <name>Battery</name>
     <message>
         <source>Battery at %1%</source>
-        <translation>Batería al %1%</translation>
+        <translation>Bateria em %1%</translation>
     </message>
 </context>
 <context>
     <name>CommandSheet</name>
     <message>
         <source>Change the command</source>
-        <translation>Cambiar el comando</translation>
+        <translation>Mudar o comando</translation>
     </message>
     <message>
         <source>New command</source>
-        <translation>Nuevo comando</translation>
+        <translation>Novo comando</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation>Nombre</translation>
+        <translation>Nome</translation>
     </message>
     <message>
         <source>Command</source>
@@ -35,7 +35,7 @@
     </message>
     <message>
         <source>Lock the screen</source>
-        <translation>Bloquear la pantalla</translation>
+        <translation>Bloquear a tela</translation>
     </message>
     <message>
         <source>Sleep</source>
@@ -43,7 +43,7 @@
     </message>
     <message>
         <source>Shut down</source>
-        <translation>Apagar</translation>
+        <translation>Desligar</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -51,7 +51,7 @@
     </message>
     <message>
         <source>Save</source>
-        <translation>Guardar</translation>
+        <translation>Salvar</translation>
     </message>
 </context>
 <context>
@@ -62,41 +62,41 @@
     </message>
     <message>
         <source>Change them on the device</source>
-        <translation>Cambiarlos en el dispositivo</translation>
+        <translation>Mudar no dispositivo</translation>
     </message>
     <message>
         <source>Go on at %1</source>
-        <translation>Sigue en %1</translation>
+        <translation>Continue em %1</translation>
     </message>
     <message>
         <source>“%1” sent</source>
-        <translation>«%1» enviado</translation>
+        <translation>“%1” enviado</translation>
     </message>
 </context>
 <context>
     <name>KeysSheet</name>
     <message>
         <source>Keys of both</source>
-        <translation>Claves de los dos</translation>
+        <translation>Chaves dos dois</translation>
     </message>
     <message>
         <source>They are the same on the two devices</source>
-        <translation>Son las mismas en los dos dispositivos</translation>
+        <translation>São as mesmas nos dois dispositivos</translation>
     </message>
 </context>
 <context>
     <name>Main</name>
     <message>
         <source>Overview</source>
-        <translation>Resumen</translation>
+        <translation>Visão geral</translation>
     </message>
     <message>
         <source>Messages</source>
-        <translation>Mensajes</translation>
+        <translation>Mensagens</translation>
     </message>
     <message>
         <source>Control</source>
-        <translation>Control</translation>
+        <translation>Controle</translation>
     </message>
     <message>
         <source>Settings</source>
@@ -104,7 +104,7 @@
     </message>
     <message>
         <source>%1 wants to pair</source>
-        <translation>%1 quiere vincularse</translation>
+        <translation>%1 quer parear</translation>
     </message>
     <message>
         <source>See</source>
@@ -112,27 +112,27 @@
     </message>
     <message>
         <source>Unpair %1?</source>
-        <translation>¿Desvincular %1?</translation>
+        <translation>Desparear %1?</translation>
     </message>
     <message>
         <source>They stop sharing until you pair them again.</source>
-        <translation>Dejan de compartir hasta que los vincules otra vez.</translation>
+        <translation>Eles param de compartilhar até você parear de novo.</translation>
     </message>
     <message>
         <source>Unpair</source>
-        <translation>Desvincular</translation>
+        <translation>Desparear</translation>
     </message>
     <message>
         <source>Forget</source>
-        <translation>Olvidar</translation>
+        <translation>Esquecer</translation>
     </message>
     <message>
         <source>Send files</source>
-        <translation>Enviar archivos</translation>
+        <translation>Enviar arquivos</translation>
     </message>
     <message>
         <source>Looking for devices</source>
-        <translation>Buscando dispositivos</translation>
+        <translation>Procurando dispositivos</translation>
     </message>
     <message>
         <source>Devices</source>
@@ -144,50 +144,50 @@
     </message>
     <message>
         <source>Not paired</source>
-        <translation>Sin vincular</translation>
+        <translation>Não pareado</translation>
     </message>
     <message>
         <source>Out of reach</source>
-        <translation>Fuera de alcance</translation>
+        <translation>Fora de alcance</translation>
     </message>
     <message>
         <source>Drop it to send to %1</source>
-        <translation>Suelta para enviar a %1</translation>
+        <translation>Solte para enviar para %1</translation>
     </message>
     <message>
         <source>KDE Connect isn&apos;t running</source>
-        <translation>KDE Connect no está en marcha</translation>
+        <translation>O KDE Connect não está rodando</translation>
     </message>
     <message>
         <source>Bring your phone</source>
-        <translation>Trae tu teléfono</translation>
+        <translation>Traga seu celular</translation>
     </message>
     <message>
-        <source>Vitro Connect is a window for KDE Connect. Install the package kdeconnect of your system and try again.</source>
-        <translation>Vitro Connect es una ventana para KDE Connect. Instala el paquete kdeconnect de tu sistema e inténtalo de nuevo.</translation>
+        <source>Waldrich Connect is a window for KDE Connect. Install the package kdeconnect of your system and try again.</source>
+        <translation>O Waldrich Connect é uma janela para o KDE Connect. Instale o pacote kdeconnect do seu sistema e tente de novo.</translation>
     </message>
     <message>
         <source>Install KDE Connect on it and open it on the same network. It shows up here by itself.</source>
-        <translation>Instala KDE Connect en él y ábrelo en la misma red. Aparece aquí solo.</translation>
+        <translation>Instale o KDE Connect nele e abra na mesma rede. Ele aparece aqui sozinho.</translation>
     </message>
     <message>
         <source>Try again</source>
-        <translation>Intentar de nuevo</translation>
+        <translation>Tentar de novo</translation>
     </message>
     <message>
         <source>Look again</source>
-        <translation>Buscar de nuevo</translation>
+        <translation>Procurar de novo</translation>
     </message>
 </context>
 <context>
     <name>MediaCard</name>
     <message>
         <source>Nothing playing</source>
-        <translation>Nada en reproducción</translation>
+        <translation>Nada tocando</translation>
     </message>
     <message>
         <source>Position</source>
-        <translation>Posición</translation>
+        <translation>Posição</translation>
     </message>
     <message>
         <source>Previous</source>
@@ -199,15 +199,15 @@
     </message>
     <message>
         <source>Play</source>
-        <translation>Reproducir</translation>
+        <translation>Tocar</translation>
     </message>
     <message>
         <source>Next</source>
-        <translation>Siguiente</translation>
+        <translation>Próxima</translation>
     </message>
     <message>
         <source>Unmute</source>
-        <translation>Activar el sonido</translation>
+        <translation>Ativar o som</translation>
     </message>
     <message>
         <source>Mute</source>
@@ -215,14 +215,14 @@
     </message>
     <message>
         <source>Volume</source>
-        <translation>Volumen</translation>
+        <translation>Volume</translation>
     </message>
 </context>
 <context>
     <name>MessagesPage</name>
     <message>
         <source>Message sent to the phone</source>
-        <translation>Mensaje enviado al teléfono</translation>
+        <translation>Mensagem enviada ao celular</translation>
     </message>
     <message>
         <source>Search</source>
@@ -230,35 +230,35 @@
     </message>
     <message>
         <source>New message</source>
-        <translation>Mensaje nuevo</translation>
+        <translation>Nova mensagem</translation>
     </message>
     <message>
         <source>You: </source>
-        <translation>Tú: </translation>
+        <translation>Você: </translation>
     </message>
     <message>
         <source>Attachment</source>
-        <translation>Adjunto</translation>
+        <translation>Anexo</translation>
     </message>
     <message>
         <source>Nothing found</source>
-        <translation>No se encontró nada</translation>
+        <translation>Nada encontrado</translation>
     </message>
     <message>
         <source>Asking the phone for the messages…</source>
-        <translation>Pidiendo los mensajes al teléfono…</translation>
+        <translation>Pedindo as mensagens ao celular…</translation>
     </message>
     <message>
         <source>No messages. The phone may have to allow KDE Connect to read them.</source>
-        <translation>Sin mensajes. Quizá el teléfono deba permitir que KDE Connect los lea.</translation>
+        <translation>Sem mensagens. Talvez o celular precise permitir que o KDE Connect as leia.</translation>
     </message>
     <message>
         <source>Choose a conversation</source>
-        <translation>Elige una conversación</translation>
+        <translation>Escolha uma conversa</translation>
     </message>
     <message>
         <source>Conversations</source>
-        <translation>Conversaciones</translation>
+        <translation>Conversas</translation>
     </message>
     <message>
         <source>To</source>
@@ -266,53 +266,53 @@
     </message>
     <message>
         <source>Loading…</source>
-        <translation>Cargando…</translation>
+        <translation>Carregando…</translation>
     </message>
     <message>
         <source>Older messages</source>
-        <translation>Mensajes anteriores</translation>
+        <translation>Mensagens mais antigas</translation>
     </message>
     <message>
         <source>Bringing it from the phone</source>
-        <translation>Trayéndolo del teléfono</translation>
+        <translation>Trazendo do celular</translation>
     </message>
     <message>
         <source>Not sent</source>
-        <translation>No enviado</translation>
+        <translation>Não enviada</translation>
     </message>
     <message>
         <source>Attach</source>
-        <translation>Adjuntar</translation>
+        <translation>Anexar</translation>
     </message>
     <message>
         <source>Text message</source>
-        <translation>Mensaje de texto</translation>
+        <translation>Mensagem de texto</translation>
     </message>
 </context>
 <context>
     <name>Mock</name>
     <message>
         <source>Battery at %1%</source>
-        <translation>Batería al %1%</translation>
+        <translation>Bateria em %1%</translation>
     </message>
 </context>
 <context>
     <name>NotesCard</name>
     <message>
         <source>Notifications</source>
-        <translation>Notificaciones</translation>
+        <translation>Notificações</translation>
     </message>
     <message>
         <source>Clear all</source>
-        <translation>Borrar todas</translation>
+        <translation>Limpar todas</translation>
     </message>
     <message>
         <source>Nothing new</source>
-        <translation>Nada nuevo</translation>
+        <translation>Nada de novo</translation>
     </message>
     <message>
         <source>Reply sent</source>
-        <translation>Respuesta enviada</translation>
+        <translation>Resposta enviada</translation>
     </message>
     <message>
         <source>Reply</source>
@@ -320,7 +320,7 @@
     </message>
     <message>
         <source>Dismiss</source>
-        <translation>Descartar</translation>
+        <translation>Dispensar</translation>
     </message>
     <message>
         <source>Reply to %1…</source>
@@ -331,15 +331,15 @@
     <name>Overview</name>
     <message>
         <source>Sending “%1”</source>
-        <translation>Enviando «%1»</translation>
+        <translation>Enviando “%1”</translation>
     </message>
     <message>
         <source>Sending %1 files</source>
-        <translation>Enviando %1 archivos</translation>
+        <translation>Enviando %1 arquivos</translation>
     </message>
     <message>
         <source>Link sent</source>
-        <translation>Enlace enviado</translation>
+        <translation>Link enviado</translation>
     </message>
     <message>
         <source>Text sent</source>
@@ -347,7 +347,7 @@
     </message>
     <message>
         <source>“%1” arrived</source>
-        <translation>Llegó «%1»</translation>
+        <translation>“%1” chegou</translation>
     </message>
     <message>
         <source>Open</source>
@@ -355,43 +355,43 @@
     </message>
     <message>
         <source>Send files</source>
-        <translation>Enviar archivos</translation>
+        <translation>Enviar arquivos</translation>
     </message>
     <message>
         <source>Send text or link</source>
-        <translation>Enviar texto o enlace</translation>
+        <translation>Enviar texto ou link</translation>
     </message>
     <message>
         <source>Send clipboard</source>
-        <translation>Enviar portapapeles</translation>
+        <translation>Enviar área de transferência</translation>
     </message>
     <message>
         <source>Clipboard sent</source>
-        <translation>Portapapeles enviado</translation>
+        <translation>Área de transferência enviada</translation>
     </message>
     <message>
         <source>Browse files</source>
-        <translation>Ver archivos</translation>
+        <translation>Ver arquivos</translation>
     </message>
     <message>
         <source>The files can&apos;t be opened</source>
-        <translation>No se pueden abrir los archivos</translation>
+        <translation>Não foi possível abrir os arquivos</translation>
     </message>
     <message>
         <source>Opening the files</source>
-        <translation>Abriendo los archivos</translation>
+        <translation>Abrindo os arquivos</translation>
     </message>
     <message>
         <source>Ring the phone</source>
-        <translation>Hacer sonar el teléfono</translation>
+        <translation>Tocar o celular</translation>
     </message>
     <message>
         <source>Make it ring</source>
-        <translation>Hacerlo sonar</translation>
+        <translation>Fazer tocar</translation>
     </message>
     <message>
         <source>It should be ringing</source>
-        <translation>Debería estar sonando</translation>
+        <translation>Deve estar tocando</translation>
     </message>
     <message>
         <source>Unlock</source>
@@ -403,15 +403,15 @@
     </message>
     <message>
         <source>Stop the display</source>
-        <translation>Detener la pantalla</translation>
+        <translation>Parar a tela</translation>
     </message>
     <message>
         <source>Use as display</source>
-        <translation>Usar como pantalla</translation>
+        <translation>Usar como tela</translation>
     </message>
     <message>
         <source>It can&apos;t be used as a display</source>
-        <translation>No se puede usar como pantalla</translation>
+        <translation>Não dá para usá-lo como tela</translation>
     </message>
     <message>
         <source>Ping</source>
@@ -423,58 +423,58 @@
     </message>
     <message>
         <source>Battery</source>
-        <translation>Batería</translation>
+        <translation>Bateria</translation>
     </message>
     <message>
         <source>charging</source>
-        <translation>cargando</translation>
+        <translation>carregando</translation>
     </message>
     <message>
         <source>Mobile network</source>
-        <translation>Red móvil</translation>
+        <translation>Rede móvel</translation>
     </message>
     <message>
         <source>Connection</source>
-        <translation>Conexión</translation>
+        <translation>Conexão</translation>
     </message>
 </context>
 <context>
     <name>PairPage</name>
     <message>
         <source>%1 is out of reach</source>
-        <translation>%1 está fuera de alcance</translation>
+        <translation>%1 está fora de alcance</translation>
     </message>
     <message>
         <source>%1 wants to pair</source>
-        <translation>%1 quiere vincularse</translation>
+        <translation>%1 quer parear</translation>
     </message>
     <message>
         <source>Accept on %1</source>
-        <translation>Acepta en %1</translation>
+        <translation>Aceite em %1</translation>
     </message>
     <message>
         <source>Pair with %1?</source>
-        <translation>¿Vincular con %1?</translation>
+        <translation>Parear com %1?</translation>
     </message>
     <message>
         <source>Open KDE Connect on it, and check that both are on the same network.</source>
-        <translation>Abre KDE Connect en él y comprueba que los dos estén en la misma red.</translation>
+        <translation>Abra o KDE Connect nele e confira se os dois estão na mesma rede.</translation>
     </message>
     <message>
         <source>The same key has to be on both screens.</source>
-        <translation>La misma clave tiene que estar en las dos pantallas.</translation>
+        <translation>A mesma chave tem que estar nas duas telas.</translation>
     </message>
     <message>
         <source>Paired devices can share files, notifications, messages and more. Only pair with those you trust.</source>
-        <translation>Los dispositivos vinculados pueden compartir archivos, notificaciones, mensajes y más. Vincula solo los de confianza.</translation>
+        <translation>Dispositivos pareados podem compartilhar arquivos, notificações, mensagens e mais. Pareie só com os que você confia.</translation>
     </message>
     <message>
         <source>Pair</source>
-        <translation>Vincular</translation>
+        <translation>Parear</translation>
     </message>
     <message>
         <source>Reject</source>
-        <translation>Rechazar</translation>
+        <translation>Recusar</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -482,19 +482,19 @@
     </message>
     <message>
         <source>Accept</source>
-        <translation>Aceptar</translation>
+        <translation>Aceitar</translation>
     </message>
     <message>
         <source>Forget</source>
-        <translation>Olvidar</translation>
+        <translation>Esquecer</translation>
     </message>
     <message>
         <source>Look again</source>
-        <translation>Buscar de nuevo</translation>
+        <translation>Procurar de novo</translation>
     </message>
     <message>
         <source>Looking for devices</source>
-        <translation>Buscando dispositivos</translation>
+        <translation>Procurando dispositivos</translation>
     </message>
 </context>
 <context>
@@ -508,11 +508,11 @@
     <name>PreferencesSheet</name>
     <message>
         <source>This computer</source>
-        <translation>Este equipo</translation>
+        <translation>Este computador</translation>
     </message>
     <message>
         <source>Name that others see</source>
-        <translation>Nombre que ven los demás</translation>
+        <translation>Nome que os outros veem</translation>
     </message>
     <message>
         <source>Find devices by</source>
@@ -520,97 +520,97 @@
     </message>
     <message>
         <source>Devices on other networks</source>
-        <translation>Dispositivos en otras redes</translation>
+        <translation>Dispositivos em outras redes</translation>
     </message>
     <message>
         <source>IP address</source>
-        <translation>Dirección IP</translation>
+        <translation>Endereço IP</translation>
     </message>
     <message>
         <source>Add</source>
-        <translation>Añadir</translation>
+        <translation>Adicionar</translation>
     </message>
     <message>
         <source>Done</source>
-        <translation>Listo</translation>
+        <translation>Pronto</translation>
     </message>
 </context>
 <context>
     <name>RemotePage</name>
     <message>
         <source>The mouse is on %1</source>
-        <translation>El ratón está en %1</translation>
+        <translation>O mouse está em %1</translation>
     </message>
     <message>
         <source>Drag to move, click to tap, scroll with the wheel</source>
-        <translation>Arrastra para mover, haz clic para tocar, desplaza con la rueda</translation>
+        <translation>Arraste para mover, clique para tocar, role com a rodinha</translation>
     </message>
     <message>
         <source>Alt+X brings it back</source>
-        <translation>Alt+X lo trae de vuelta</translation>
+        <translation>Alt+X traz de volta</translation>
     </message>
     <message>
         <source>Bring the mouse back</source>
-        <translation>Traer el ratón de vuelta</translation>
+        <translation>Trazer o mouse de volta</translation>
     </message>
     <message>
         <source>Move the mouse to the device</source>
-        <translation>Llevar el ratón al dispositivo</translation>
+        <translation>Levar o mouse ao dispositivo</translation>
     </message>
     <message>
         <source>Left click</source>
-        <translation>Clic izquierdo</translation>
+        <translation>Clique esquerdo</translation>
     </message>
     <message>
         <source>Middle</source>
-        <translation>Central</translation>
+        <translation>Meio</translation>
     </message>
     <message>
         <source>Right click</source>
-        <translation>Clic derecho</translation>
+        <translation>Clique direito</translation>
     </message>
     <message>
         <source>To type, open a text field on the device with the KDE Connect keyboard</source>
-        <translation>Para escribir, abre un campo de texto en el dispositivo con el teclado de KDE Connect</translation>
+        <translation>Para digitar, abra um campo de texto no dispositivo com o teclado do KDE Connect</translation>
     </message>
     <message>
         <source>Typing on %1</source>
-        <translation>Escribiendo en %1</translation>
+        <translation>Digitando em %1</translation>
     </message>
     <message>
         <source>Click here and type</source>
-        <translation>Haz clic aquí y escribe</translation>
+        <translation>Clique aqui e digite</translation>
     </message>
     <message>
         <source>Type on the device</source>
-        <translation>Escribir en el dispositivo</translation>
+        <translation>Digitar no dispositivo</translation>
     </message>
     <message>
         <source>Erase</source>
-        <translation>Borrar</translation>
+        <translation>Apagar</translation>
     </message>
     <message>
         <source>Enter</source>
-        <translation>Intro</translation>
+        <translation>Enter</translation>
     </message>
     <message>
         <source>Slide</source>
-        <translation>Diapositiva</translation>
+        <translation>Slide</translation>
     </message>
     <message>
         <source>Present</source>
-        <translation>Presentar</translation>
+        <translation>Apresentar</translation>
     </message>
 </context>
 <context>
     <name>Say</name>
     <message>
         <source>Today</source>
-        <translation>Hoy</translation>
+        <translation>Hoje</translation>
     </message>
     <message>
         <source>Yesterday</source>
-        <translation>Ayer</translation>
+        <translation>Ontem</translation>
     </message>
 </context>
 <context>
@@ -624,63 +624,63 @@
     <name>SettingsPage</name>
     <message>
         <source>Send it whenever something is copied</source>
-        <translation>Enviarlo cada vez que se copie algo</translation>
+        <translation>Enviar sempre que algo for copiado</translation>
     </message>
     <message>
         <source>Also what password managers copy</source>
-        <translation>También lo que copian los gestores de contraseñas</translation>
+        <translation>Também o que os gerenciadores de senhas copiam</translation>
     </message>
     <message>
         <source>Largest file to share</source>
-        <translation>Archivo más grande para compartir</translation>
+        <translation>Maior arquivo a compartilhar</translation>
     </message>
     <message>
         <source>When</source>
-        <translation>Cuándo</translation>
+        <translation>Quando</translation>
     </message>
     <message>
         <source>It rings</source>
-        <translation>Suene</translation>
+        <translation>Tocar</translation>
     </message>
     <message>
         <source>Talking</source>
-        <translation>Se hable</translation>
+        <translation>Estiver em chamada</translation>
     </message>
     <message>
         <source>Pause what is playing</source>
-        <translation>Pausar lo que se reproduce</translation>
+        <translation>Pausar o que está tocando</translation>
     </message>
     <message>
         <source>Mute this computer</source>
-        <translation>Silenciar este equipo</translation>
+        <translation>Silenciar este computador</translation>
     </message>
     <message>
         <source>Go on after the call</source>
-        <translation>Seguir después de la llamada</translation>
+        <translation>Continuar depois da chamada</translation>
     </message>
     <message>
         <source>Received files go to</source>
-        <translation>Los archivos recibidos van a</translation>
+        <translation>Arquivos recebidos vão para</translation>
     </message>
     <message>
         <source>Only those that stay</source>
-        <translation>Solo las que permanecen</translation>
+        <translation>Só as que permanecem</translation>
     </message>
     <message>
         <source>With their text</source>
-        <translation>Con su texto</translation>
+        <translation>Com o texto</translation>
     </message>
     <message>
         <source>With their icon</source>
-        <translation>Con su icono</translation>
+        <translation>Com o ícone</translation>
     </message>
     <message>
         <source>From this urgency</source>
-        <translation>Desde esta urgencia</translation>
+        <translation>A partir desta urgência</translation>
     </message>
     <message>
         <source>Low</source>
-        <translation>Baja</translation>
+        <translation>Baixa</translation>
     </message>
     <message>
         <source>Normal</source>
@@ -692,43 +692,43 @@
     </message>
     <message>
         <source>The device is beyond the edge</source>
-        <translation>El dispositivo está más allá del borde</translation>
+        <translation>O dispositivo fica além da borda</translation>
     </message>
     <message>
         <source>Left</source>
-        <translation>Izquierda</translation>
+        <translation>Esquerda</translation>
     </message>
     <message>
         <source>Right</source>
-        <translation>Derecha</translation>
+        <translation>Direita</translation>
     </message>
     <message>
         <source>Top</source>
-        <translation>Superior</translation>
+        <translation>De cima</translation>
     </message>
     <message>
         <source>Bottom</source>
-        <translation>Inferior</translation>
+        <translation>De baixo</translation>
     </message>
     <message>
         <source>Pointer</source>
-        <translation>Puntero</translation>
+        <translation>Ponteiro</translation>
     </message>
     <message>
         <source>Red dot</source>
-        <translation>Punto rojo</translation>
+        <translation>Ponto vermelho</translation>
     </message>
     <message>
         <source>Electric</source>
-        <translation>Eléctrico</translation>
+        <translation>Elétrico</translation>
     </message>
     <message>
         <source>What they do together</source>
-        <translation>Lo que hacen juntos</translation>
+        <translation>O que fazem juntos</translation>
     </message>
     <message>
         <source>Options</source>
-        <translation>Opciones</translation>
+        <translation>Opções</translation>
     </message>
     <message>
         <source>This device</source>
@@ -736,15 +736,15 @@
     </message>
     <message>
         <source>Keys of both</source>
-        <translation>Claves de los dos</translation>
+        <translation>Chaves dos dois</translation>
     </message>
     <message>
         <source>Unpair</source>
-        <translation>Desvincular</translation>
+        <translation>Desparear</translation>
     </message>
     <message>
         <source>The device can run these on this computer:</source>
-        <translation>El dispositivo puede ejecutar estos en este equipo:</translation>
+        <translation>O dispositivo pode rodar estes neste computador:</translation>
     </message>
     <message>
         <source>Edit</source>
@@ -752,11 +752,11 @@
     </message>
     <message>
         <source>Delete</source>
-        <translation>Eliminar</translation>
+        <translation>Excluir</translation>
     </message>
     <message>
         <source>New command</source>
-        <translation>Nuevo comando</translation>
+        <translation>Novo comando</translation>
     </message>
 </context>
 <context>
@@ -767,50 +767,50 @@
     </message>
     <message>
         <source>Available</source>
-        <translation>Disponibles</translation>
+        <translation>Disponíveis</translation>
     </message>
     <message>
         <source>Remembered</source>
-        <translation>Recordados</translation>
+        <translation>Lembrados</translation>
     </message>
     <message>
         <source>Wants to pair</source>
-        <translation>Quiere vincularse</translation>
+        <translation>Quer parear</translation>
     </message>
     <message>
         <source>Waiting for an answer</source>
-        <translation>Esperando respuesta</translation>
+        <translation>Esperando resposta</translation>
     </message>
     <message>
         <source>Not paired</source>
-        <translation>Sin vincular</translation>
+        <translation>Não pareado</translation>
     </message>
     <message>
         <source>Out of reach</source>
-        <translation>Fuera de alcance</translation>
+        <translation>Fora de alcance</translation>
     </message>
     <message>
         <source>No devices yet</source>
-        <translation>Aún no hay dispositivos</translation>
+        <translation>Nenhum dispositivo ainda</translation>
     </message>
     <message>
         <source>Look for devices</source>
-        <translation>Buscar dispositivos</translation>
+        <translation>Procurar dispositivos</translation>
     </message>
     <message>
         <source>This computer</source>
-        <translation>Este equipo</translation>
+        <translation>Este computador</translation>
     </message>
 </context>
 <context>
     <name>VolumeCard</name>
     <message>
         <source>Volume</source>
-        <translation>Volumen</translation>
+        <translation>Volume</translation>
     </message>
     <message>
         <source>Unmute</source>
-        <translation>Activar el sonido</translation>
+        <translation>Ativar o som</translation>
     </message>
     <message>
         <source>Mute</source>
@@ -821,7 +821,7 @@
     <name>WindowButtons</name>
     <message>
         <source>Close</source>
-        <translation>Cerrar</translation>
+        <translation>Fechar</translation>
     </message>
     <message>
         <source>Minimize</source>
@@ -836,15 +836,15 @@
     <name>WriteSheet</name>
     <message>
         <source>Send text or a link</source>
-        <translation>Enviar texto o un enlace</translation>
+        <translation>Enviar texto ou um link</translation>
     </message>
     <message>
         <source>A link opens on the device, text goes to its clipboard</source>
-        <translation>Un enlace se abre en el dispositivo, el texto va a su portapapeles</translation>
+        <translation>Um link abre no dispositivo, texto vai para a área de transferência</translation>
     </message>
     <message>
         <source>Write or paste here</source>
-        <translation>Escribe o pega aquí</translation>
+        <translation>Escreva ou cole aqui</translation>
     </message>
     <message>
         <source>Cancel</source>

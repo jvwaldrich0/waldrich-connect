@@ -3,7 +3,7 @@
 `lab.sh` runs a command next to the real daemon of KDE Connect and a made-up phone, in a network, a home and a session bus of their own. It can't reach your network, your devices or your settings.
 
 ```sh
-PAIRED=1 tests/lab.sh build/vitro-connect
+PAIRED=1 tests/lab.sh build/waldrich-connect
 ```
 
 | Variable | |

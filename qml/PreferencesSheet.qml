@@ -8,7 +8,7 @@ Sheet {
     glyph: "desktop-windows"
     light: true
     title: qsTr("This computer")
-    subtitle: "Vitro Connect " + Qt.application.version + " · KDE Connect"
+    subtitle: "Connect " + Qt.application.version + " · KDE Connect"
     onOpenChanged: if (open) { name.text = daemon.name; address.text = ""; } else daemon.rename(name.text)
     onAccepted: open = false
 

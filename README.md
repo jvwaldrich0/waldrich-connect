@@ -2,7 +2,7 @@
 
 <img src="data/icon.svg" alt="" width="96">
 
-# Vitro Connect
+# Waldrich Connect
 
 **A window of dark and light glass for KDE Connect, on KDE Plasma 6.**
 
@@ -17,7 +17,7 @@
 
 </div>
 
-Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro), [Vitro Calculator](https://github.com/jvwaldrich0/vitro-calculator) and [Vitro Disks](https://github.com/jvwaldrich0/vitro-disks). It works with any Plasma theme, and follows your colors and accent.
+Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro), [Waldrich Calculator](https://github.com/jvwaldrich0/waldrich-calculator) and [Waldrich Disks](https://github.com/jvwaldrich0/waldrich-disks). It works with any Plasma theme, and follows your colors and accent.
 
 [KDE Connect](https://kdeconnect.kde.org) keeps doing the work. This is only a window for it, so your paired devices are already there, and the original one still works.
 
@@ -34,8 +34,8 @@ You need KDE Connect, Qt 6.9 or later, KWindowSystem 6, KCoreAddons 6, CMake and
 
 ```sh
 sudo pacman -S --needed base-devel git cmake kdeconnect qt6-declarative qt6-svg qt6-tools kwindowsystem kcoreaddons
-git clone https://github.com/jvwaldrich0/vitro-connect
-cd vitro-connect
+git clone https://github.com/jvwaldrich0/waldrich-connect
+cd waldrich-connect
 ./install.sh
 ```
 
