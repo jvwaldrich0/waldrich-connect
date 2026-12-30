@@ -6,7 +6,7 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 if [[ -z ${INSIDE:-} ]]; then
-    export LAB=${LAB:-$(mktemp -d /tmp/vitro-lab.XXXXXX)} HOST_CONFIG=${XDG_CONFIG_HOME:-$HOME/.config}
+    export LAB=${LAB:-$(mktemp -d /tmp/waldrich-lab.XXXXXX)} HOST_CONFIG=${XDG_CONFIG_HOME:-$HOME/.config}
     export PYTHON=${PYTHON:-$(python3 -c 'import sys; print(sys.executable)')}
     export HOME=$LAB/home XDG_CONFIG_HOME=$LAB/home/.config XDG_DATA_HOME=$LAB/home/.local/share XDG_CACHE_HOME=$LAB/home/.cache XDG_RUNTIME_DIR=$LAB/run
     mkdir -p "$XDG_CONFIG_HOME/kdeconnect" "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$XDG_RUNTIME_DIR" "$HOME/Downloads" "$LAB"/{phone,tablet,laptop}; chmod 700 "$XDG_RUNTIME_DIR"

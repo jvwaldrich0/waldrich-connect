@@ -163,7 +163,7 @@ Flickable {
                 if (command === null)
                     delete next[key];
                 else
-                    next[key || "vitro" + Date.now().toString(36)] = { name: name, command: command };
+                    next[key || "waldrich" + Date.now().toString(36)] = { name: name, command: command };
                 page.write("kdeconnect_runcommand", "commands", JSON.stringify(next));
             }
             width: parent?.width ?? 0

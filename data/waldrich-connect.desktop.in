@@ -1,16 +1,16 @@
 [Desktop Entry]
 Type=Application
-Name=Vitro Connect
+Name=Connect
 GenericName=Your devices, with KDE Connect
 GenericName[es]=Tus dispositivos, con KDE Connect
 GenericName[pt]=Seus dispositivos, com o KDE Connect
 Comment=Messages, notifications, files and music of your phone
 Comment[es]=Mensajes, notificaciones, archivos y música de tu teléfono
 Comment[pt]=Mensagens, notificações, arquivos e música do seu celular
-Exec=@CMAKE_INSTALL_FULL_BINDIR@/vitro-connect
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/waldrich-connect
 Icon=@APP_ID@
 Terminal=false
 StartupNotify=true
-StartupWMClass=vitro-connect
+StartupWMClass=waldrich-connect
 Categories=Qt;KDE;Network;
-Keywords=kdeconnect;phone;android;iphone;sms;share;vitro;celular;telefone;teléfono;móvil;mensagens;mensajes;
+Keywords=kdeconnect;phone;android;iphone;sms;share;waldrich;celular;telefone;teléfono;móvil;mensagens;mensajes;

@@ -9,14 +9,14 @@
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv); // the file dialogs of Plasma need the one with widgets
-    app.setApplicationName(QStringLiteral("vitro-connect"));
+    app.setApplicationName(QStringLiteral("waldrich-connect"));
     app.setApplicationVersion(QStringLiteral(APP_VERSION));
     app.setDesktopFileName(QStringLiteral(APP_ID));
-    app.setApplicationDisplayName(QStringLiteral("Vitro Connect"));
+    app.setApplicationDisplayName(QStringLiteral("Connect"));
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral(APP_ID), QIcon(QStringLiteral(":/icon.svg"))));
 
     QTranslator translator;
-    if (translator.load(QLocale(), QStringLiteral("vitro-connect"), QStringLiteral("_"), QStringLiteral(":/i18n")))
+    if (translator.load(QLocale(), QStringLiteral("waldrich-connect"), QStringLiteral("_"), QStringLiteral(":/i18n")))
         app.installTranslator(&translator);
 
     QCommandLineParser parser;
@@ -29,6 +29,6 @@ int main(int argc, char *argv[])
     QQmlApplicationEngine engine;
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
     engine.setInitialProperties({{QStringLiteral("wanted"), parser.value(device)}});
-    engine.loadFromModule("VitroConnect", "Main");
+    engine.loadFromModule("WaldrichConnect", "Main");
     return app.exec();
 }

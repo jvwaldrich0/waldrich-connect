@@ -28,7 +28,7 @@ Window {
 
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "transparent"
-    title: device && usable ? device.name + " — Vitro Connect" : "Vitro Connect"
+    title: device && usable ? device.name + " — Connect" : "Connect"
     width: 1040
     height: 700
     minimumWidth: 380
@@ -238,7 +238,7 @@ Window {
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
             lineHeight: 1.12
-            text: nobody.missing ? qsTr("Vitro Connect is a window for KDE Connect. Install the package kdeconnect of your system and try again.") : qsTr("Install KDE Connect on it and open it on the same network. It shows up here by itself.")
+            text: nobody.missing ? qsTr("Connect is a window for KDE Connect. Install the package kdeconnect of your system and try again.") : qsTr("Install KDE Connect on it and open it on the same network. It shows up here by itself.")
             color: Theme.dim
             font.pixelSize: 13
         }
