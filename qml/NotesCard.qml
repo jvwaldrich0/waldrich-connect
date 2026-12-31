@@ -52,12 +52,12 @@ Card {
     Item {
         visible: list.count === 0
         width: parent.width
-        height: 74
+        height: Theme.px(74)
         Column {
             anchors.centerIn: parent
             spacing: 6
-            Glyph { anchors.horizontalCenter: parent.horizontalCenter; name: "notifications"; size: 24; color: Theme.faint }
-            Text { text: qsTr("Nothing new"); color: Theme.dim; font.pixelSize: 12 }
+            Glyph { anchors.horizontalCenter: parent.horizontalCenter; name: "notifications"; size: Theme.px(24); color: Theme.faint }
+            Text { text: qsTr("Nothing new"); color: Theme.dim; font.pixelSize: Theme.px(12) }
         }
     }
     Repeater {
@@ -82,7 +82,7 @@ Card {
             radius: 14
             clip: true
             color: hover.hovered ? Theme.hover : Theme.action
-            Behavior on height { NumberAnimation { duration: 130 } }
+            Behavior on height { NumberAnimation { duration: 130 * Theme.pace } }
             HoverHandler { id: hover }
             Remote {
                 id: one
@@ -98,15 +98,15 @@ Card {
                 spacing: 8
                 Item {
                     width: parent.width
-                    height: Math.max(34, words.height)
-                    Avatar { size: 34; name: note.says.appName ?? ""; picture: note.says.hasIcon ? note.says.iconPath : "" }
+                    height: Math.max(Theme.px(34), words.height)
+                    Avatar { size: Theme.px(34); name: note.says.appName ?? ""; picture: note.says.hasIcon ? note.says.iconPath : "" }
                     Column {
                         id: words
-                        x: 46
+                        x: 12 + Theme.px(34)
                         width: parent.width - x - buttons.width - 4
                         spacing: 2
-                        Text { width: parent.width; elide: Text.ElideRight; text: note.says.appName ?? ""; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 11 }
-                        Text { visible: text !== ""; width: parent.width; elide: Text.ElideRight; text: note.says.title ?? ""; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 13; font.weight: Font.DemiBold }
+                        Text { width: parent.width; elide: Text.ElideRight; text: note.says.appName ?? ""; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(11) }
+                        Text { visible: text !== ""; width: parent.width; elide: Text.ElideRight; text: note.says.title ?? ""; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(13); font.weight: Font.DemiBold }
                         Text {
                             visible: text !== ""
                             width: parent.width
@@ -117,7 +117,7 @@ Card {
                             textFormat: Text.PlainText
                             color: Theme.text
                             opacity: 0.82
-                            font.pixelSize: 12
+                            font.pixelSize: Theme.px(12)
                         }
                     }
                     Row {
@@ -132,7 +132,7 @@ Card {
                     visible: note.replying
                     width: parent.width
                     spacing: 6
-                    TextArea { id: answer; width: parent.width - 44; hint: qsTr("Reply to %1…").arg(note.says.title || note.says.appName || ""); onAccepted: note.send(); Keys.onEscapePressed: note.replying = false }
+                    TextArea { id: answer; width: parent.width - 6 - Theme.px(38); hint: qsTr("Reply to %1…").arg(note.says.title || note.says.appName || ""); onAccepted: note.send(); Keys.onEscapePressed: note.replying = false }
                     SendButton { anchors.bottom: parent.bottom; enabled: answer.text.trim() !== ""; onClicked: note.send() }
                 }
             }

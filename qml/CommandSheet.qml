@@ -28,7 +28,7 @@ Sheet {
         spacing: 6
         Repeater {
             model: [{ name: qsTr("Lock the screen"), command: "loginctl lock-session" }, { name: qsTr("Sleep"), command: "systemctl suspend" }, { name: qsTr("Shut down"), command: "systemctl poweroff" }]
-            PillButton { required property var modelData; height: 26; text: modelData.name; onClicked: { name.text = modelData.name; text.text = modelData.command; } }
+            PillButton { required property var modelData; height: Theme.px(26); text: modelData.name; onClicked: { name.text = modelData.name; text.text = modelData.command; } }
         }
     }
     buttons: [

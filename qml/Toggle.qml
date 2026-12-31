@@ -14,7 +14,7 @@ Rectangle {
     border.width: activeFocus ? 2 : 0
     border.color: Theme.text
     activeFocusOnTab: true
-    Behavior on color { ColorAnimation { duration: 130 } }
+    Behavior on color { ColorAnimation { duration: 130 * Theme.pace } }
     Accessible.role: Accessible.CheckBox
     Accessible.name: label
     Accessible.checked: on
@@ -27,7 +27,7 @@ Rectangle {
         height: 18
         radius: 9
         color: "#ffffff"
-        Behavior on x { NumberAnimation { duration: 130; easing.type: Easing.OutCubic } }
+        Behavior on x { NumberAnimation { duration: 130 * Theme.pace; easing.type: Easing.OutCubic } }
     }
     MouseArea { anchors.fill: parent; anchors.margins: -4; onClicked: toggle.toggled(!toggle.on) }
 }

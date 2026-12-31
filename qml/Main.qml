@@ -8,8 +8,8 @@ Window {
     id: window
     property string wanted // the device to open
     readonly property bool filled: visibility === Window.Maximized || visibility === Window.FullScreen
-    readonly property bool compact: width < 700 // the devices and the open one take turns
-    readonly property int sideWidth: compact ? 0 : 226
+    readonly property bool compact: width < Theme.px(700) // the devices and the open one take turns
+    readonly property int sideWidth: compact ? 0 : Theme.px(226)
     readonly property alias picker: picker
     readonly property string downloads: daemon.localPath(StandardPaths.writableLocation(StandardPaths.DownloadLocation))
     readonly property bool sheetOpen: [ask, write, command, preferences, keys, picker].some(s => s.open)
@@ -31,8 +31,8 @@ Window {
     title: device && usable ? device.name + " — Connect" : "Connect"
     width: 1040
     height: 700
-    minimumWidth: 380
-    minimumHeight: 480
+    minimumWidth: Math.max(380, Theme.px(380))
+    minimumHeight: Math.max(480, Math.min(Theme.px(480), Screen.desktopAvailableHeight * 0.9))
     visible: true
 
     function has(plugin) { return device?.has[plugin] ?? false; }
@@ -122,7 +122,7 @@ Window {
                 window.startSystemMove();
         }
         onDoubleClicked: mouse => {
-            if (mouse.y < 48)
+            if (mouse.y < 18 + Theme.px(30))
                 window.filled ? window.showNormal() : window.showMaximized();
         }
     }
@@ -140,12 +140,12 @@ Window {
         id: main
         visible: window.device !== null && (!window.compact || window.inside)
         anchors { fill: parent; leftMargin: window.sideWidth + (window.compact ? 14 : 18); rightMargin: window.compact ? 14 : 18; topMargin: 14; bottomMargin: 14 }
-        readonly property bool stacked: width < 620 // the tabs below the name
+        readonly property bool stacked: width < Theme.px(620) // the tabs below the name
 
-        GlyphButton { visible: window.compact; x: 74; y: -6; width: 32; height: 32; size: 20; glyph: "arrow-back"; label: qsTr("Devices"); onClicked: window.inside = false }
+        GlyphButton { visible: window.compact; x: 74; y: -6; width: Theme.px(32); height: width; size: Theme.px(20); glyph: "arrow-back"; label: qsTr("Devices"); onClicked: window.inside = false }
         Column {
             id: names
-            x: window.compact ? 110 : 0
+            x: window.compact ? 78 + Theme.px(32) : 0
             y: window.compact ? -1 : 0
             width: (main.stacked ? parent.width : tabs.x) - x - 10
             spacing: 1
@@ -155,7 +155,7 @@ Window {
                 text: window.device?.name ?? ""
                 textFormat: Text.PlainText
                 color: Theme.text
-                font.pixelSize: window.compact ? 16 : 19
+                font.pixelSize: Theme.px(window.compact ? 16 : 19)
                 font.weight: Font.DemiBold
             }
             Text {
@@ -165,22 +165,22 @@ Window {
                 text: !window.device ? "" : window.usable ? [qsTr("Connected"), window.device.links.join(", "), window.device.addresses.join(", ")].filter(t => t).join(" · ") : window.device.reachable ? qsTr("Not paired") : qsTr("Out of reach")
                 textFormat: Text.PlainText
                 color: Theme.dim
-                font.pixelSize: 12
+                font.pixelSize: Theme.px(12)
             }
         }
         Tabs {
             id: tabs
             visible: window.usable
-            tight: parent.width < 440
+            tight: parent.width < Theme.px(440)
             x: main.stacked ? Math.round((parent.width - width) / 2) : parent.width - width
-            y: main.stacked ? (window.compact ? 34 : 50) : 3
+            y: main.stacked ? (window.compact ? 4 + Theme.px(30) : 10 + Theme.px(40)) : 3
             options: window.pages
             current: window.shown
             onPicked: id => window.page = id
         }
         Item {
             id: stage
-            anchors { fill: parent; topMargin: !main.stacked ? 56 : tabs.visible ? tabs.y + 46 : 40 }
+            anchors { fill: parent; topMargin: !main.stacked ? 16 + Theme.px(40) : tabs.visible ? tabs.y + tabs.height + 12 : Theme.px(40) }
             Overview { id: overview; visible: window.usable && window.shown === "overview"; anchors.fill: parent; app: window }
             MessagesPage { visible: window.usable && window.shown === "messages"; anchors.fill: parent; app: window }
             RemotePage { visible: window.usable && window.shown === "remote"; anchors.fill: parent; app: window }
@@ -209,8 +209,8 @@ Window {
                 Column {
                     anchors.centerIn: parent
                     spacing: 10
-                    Glyph { anchors.horizontalCenter: parent.horizontalCenter; name: "upload-file"; size: 46; color: Theme.accent }
-                    Text { text: qsTr("Drop it to send to %1").arg(window.device?.name ?? ""); textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 16; font.weight: Font.DemiBold }
+                    Glyph { anchors.horizontalCenter: parent.horizontalCenter; name: "upload-file"; size: Theme.px(46); color: Theme.accent }
+                    Text { text: qsTr("Drop it to send to %1").arg(window.device?.name ?? ""); textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(16); font.weight: Font.DemiBold }
                 }
             }
         }
@@ -220,19 +220,19 @@ Window {
         visible: daemon.state !== Daemon.Waiting && window.device === null && (!window.compact || daemon.state === Daemon.Missing)
         x: window.sideWidth + (window.width - window.sideWidth - width) / 2
         anchors.verticalCenter: parent.verticalCenter
-        width: Math.min(380, window.width - window.sideWidth - 40)
+        width: Math.min(Theme.px(380), window.width - window.sideWidth - 40)
         spacing: 12
         readonly property bool missing: daemon.state === Daemon.Missing
         id: nobody
         Rectangle {
             anchors.horizontalCenter: parent.horizontalCenter
-            width: 64
-            height: 64
+            width: Theme.px(64)
+            height: width
             radius: 22
             color: Qt.alpha(nobody.missing ? Theme.warning : Theme.accent, 0.18)
-            Glyph { anchors.centerIn: parent; size: 32; name: nobody.missing ? "warning" : "devices"; color: nobody.missing ? Theme.warning : Theme.accent }
+            Glyph { anchors.centerIn: parent; size: Theme.px(32); name: nobody.missing ? "warning" : "devices"; color: nobody.missing ? Theme.warning : Theme.accent }
         }
-        Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap; text: nobody.missing ? qsTr("KDE Connect isn't running") : qsTr("Bring your phone"); color: Theme.text; font.pixelSize: 18; font.weight: Font.DemiBold }
+        Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap; text: nobody.missing ? qsTr("KDE Connect isn't running") : qsTr("Bring your phone"); color: Theme.text; font.pixelSize: Theme.px(18); font.weight: Font.DemiBold }
         Text {
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
@@ -240,11 +240,11 @@ Window {
             lineHeight: 1.12
             text: nobody.missing ? qsTr("Connect is a window for KDE Connect. Install the package kdeconnect of your system and try again.") : qsTr("Install KDE Connect on it and open it on the same network. It shows up here by itself.")
             color: Theme.dim
-            font.pixelSize: 13
+            font.pixelSize: Theme.px(13)
         }
         PillButton { anchors.horizontalCenter: parent.horizontalCenter; primary: true; glyph: "refresh"; text: nobody.missing ? qsTr("Try again") : qsTr("Look again"); onClicked: nobody.missing ? daemon.start() : daemon.search() }
     }
-    WindowButtons { x: 18; y: 17.5; window: window }
+    WindowButtons { x: 18; y: 2.5 + Theme.px(15); window: window }
 
     Toast { id: note; z: 30 }
     AskSheet { id: ask }

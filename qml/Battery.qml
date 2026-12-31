@@ -9,7 +9,7 @@ Item {
     readonly property color tint: charging ? Theme.good : charge <= 15 ? Theme.danger : Theme.text
     visible: charge >= 0
     implicitWidth: row.width
-    implicitHeight: 14
+    implicitHeight: Theme.px(14)
     Accessible.role: Accessible.StaticText
     Accessible.name: qsTr("Battery at %1%").arg(charge)
     Row {
@@ -20,7 +20,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: battery.charge + "%"
             color: Theme.dim
-            font.pixelSize: 11
+            font.pixelSize: Theme.px(11)
             font.features: ({ "tnum": 1 })
         }
         Item {

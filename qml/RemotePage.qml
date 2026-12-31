@@ -66,8 +66,8 @@ Item {
             width: parent.width - 40
             spacing: 8
             opacity: area.pressed && !page.locked ? 0 : 1
-            Behavior on opacity { NumberAnimation { duration: 140 } }
-            Glyph { anchors.horizontalCenter: parent.horizontalCenter; name: page.locked ? "mouse" : "touch-app"; size: 36; color: page.locked ? Theme.accent : Theme.faint }
+            Behavior on opacity { NumberAnimation { duration: 140 * Theme.pace } }
+            Glyph { anchors.horizontalCenter: parent.horizontalCenter; name: page.locked ? "mouse" : "touch-app"; size: Theme.px(36); color: page.locked ? Theme.accent : Theme.faint }
             Text {
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
@@ -75,7 +75,7 @@ Item {
                 text: page.locked ? qsTr("The mouse is on %1").arg(page.app.device?.name ?? "") : qsTr("Drag to move, click to tap, scroll with the wheel")
                 textFormat: Text.PlainText
                 color: Theme.text
-                font.pixelSize: 14
+                font.pixelSize: Theme.px(14)
                 font.weight: Font.Medium
             }
             Text {
@@ -84,16 +84,16 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 text: qsTr("Alt+X brings it back")
                 color: Theme.dim
-                font.pixelSize: 12
+                font.pixelSize: Theme.px(12)
             }
         }
         Rectangle { // where the finger is
             visible: area.pressed && !page.locked
             x: area.mouseX - width / 2
             y: area.mouseY - height / 2
-            width: 46
-            height: 46
-            radius: 23
+            width: Theme.px(46)
+            height: width
+            radius: width / 2
             color: Qt.alpha(Theme.accent, 0.25)
             border.color: Theme.accent
         }
@@ -147,9 +147,9 @@ Item {
         GlyphButton {
             visible: locker.item?.can ?? false
             anchors { right: parent.right; top: parent.top; margins: 10 }
-            width: 34
-            height: 34
-            size: 19
+            width: Theme.px(34)
+            height: width
+            size: Theme.px(19)
             active: page.locked
             glyph: page.locked ? "lock" : "mouse"
             label: page.locked ? qsTr("Bring the mouse back") : qsTr("Move the mouse to the device")
@@ -168,39 +168,39 @@ Item {
             spacing: 8
             Repeater {
                 model: [{ name: qsTr("Left click"), say: "singleclick" }, { name: qsTr("Middle"), say: "middleclick" }, { name: qsTr("Right click"), say: "rightclick" }]
-                PillButton { required property var modelData; width: (below.width - 16) / 3; height: 38; text: modelData.name; onClicked: page.tell({ [modelData.say]: true }) }
+                PillButton { required property var modelData; width: (below.width - 16) / 3; height: Theme.px(38); text: modelData.name; onClicked: page.tell({ [modelData.say]: true }) }
             }
         }
         Rectangle {
             visible: keyboard.on
             width: parent.width
-            height: 46
+            height: Theme.px(46)
             radius: 16
             opacity: page.canType ? 1 : 0.6
             color: Theme.field
             border.width: typing.activeFocus ? 1.5 : 1
             border.color: typing.activeFocus ? Theme.accent : Theme.line
-            Glyph { x: 14; anchors.verticalCenter: parent.verticalCenter; name: "keyboard"; size: 20; color: typing.activeFocus ? Theme.accent : Theme.dim }
+            Glyph { x: 14; anchors.verticalCenter: parent.verticalCenter; name: "keyboard"; size: Theme.px(20); color: typing.activeFocus ? Theme.accent : Theme.dim }
             Text {
                 visible: typing.preeditText === ""
-                x: 46
+                x: 26 + Theme.px(20)
                 width: keys.x - x - 8
                 anchors.verticalCenter: parent.verticalCenter
                 elide: Text.ElideRight
                 text: !page.canType ? qsTr("To type, open a text field on the device with the KDE Connect keyboard") : typing.activeFocus ? qsTr("Typing on %1").arg(page.app.device?.name ?? "") : qsTr("Click here and type")
                 textFormat: Text.PlainText
                 color: typing.activeFocus ? Theme.text : Theme.dim
-                font.pixelSize: 13
+                font.pixelSize: Theme.px(13)
             }
             TextInput { // the letters pass through here, so accents typed in two keys work
                 id: typing
-                x: 46
+                x: 26 + Theme.px(20)
                 width: keys.x - x - 8
                 anchors.verticalCenter: parent.verticalCenter
                 enabled: page.canType
                 activeFocusOnTab: true
                 color: Theme.text
-                font.pixelSize: 14
+                font.pixelSize: Theme.px(14)
                 Accessible.name: qsTr("Type on the device")
                 onTextEdited: {
                     if (text === "")
@@ -231,9 +231,9 @@ Item {
             visible: keyboard.on && !page.hand
             width: parent.width
             spacing: 8
-            PillButton { width: (below.width - 16) / 3; height: 38; glyph: "chevron-left"; text: qsTr("Slide"); onClicked: page.press(Qt.Key_PageUp) }
-            PillButton { width: (below.width - 16) / 3; height: 38; glyph: "slideshow"; text: qsTr("Present"); onClicked: page.press(Qt.Key_F5) }
-            PillButton { width: (below.width - 16) / 3; height: 38; glyph: "chevron-right"; text: qsTr("Slide"); onClicked: page.press(Qt.Key_PageDown) }
+            PillButton { width: (below.width - 16) / 3; height: Theme.px(38); glyph: "chevron-left"; text: qsTr("Slide"); onClicked: page.press(Qt.Key_PageUp) }
+            PillButton { width: (below.width - 16) / 3; height: Theme.px(38); glyph: "slideshow"; text: qsTr("Present"); onClicked: page.press(Qt.Key_F5) }
+            PillButton { width: (below.width - 16) / 3; height: Theme.px(38); glyph: "chevron-right"; text: qsTr("Slide"); onClicked: page.press(Qt.Key_PageDown) }
         }
     }
 }

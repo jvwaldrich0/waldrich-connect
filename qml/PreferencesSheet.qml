@@ -23,9 +23,9 @@ Sheet {
                 id: provider
                 required property var modelData
                 width: parent.width
-                height: 28
-                Glyph { x: 2; anchors.verticalCenter: parent.verticalCenter; size: 17; name: provider.modelData.id.toLowerCase().includes("bluetooth") ? "bluetooth" : "wifi"; color: Theme.dim }
-                Text { x: 30; anchors.verticalCenter: parent.verticalCenter; text: provider.modelData.name; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 13 }
+                height: Theme.px(28)
+                Glyph { x: 2; anchors.verticalCenter: parent.verticalCenter; size: Theme.px(17); name: provider.modelData.id.toLowerCase().includes("bluetooth") ? "bluetooth" : "wifi"; color: Theme.dim }
+                Text { x: 13 + Theme.px(17); anchors.verticalCenter: parent.verticalCenter; text: provider.modelData.name; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(13) }
                 Toggle { anchors { right: parent.right; verticalCenter: parent.verticalCenter } on: provider.modelData.on; label: provider.modelData.name; onToggled: on => sheet.daemon.setProvider(provider.modelData.id, on) }
             }
         }
@@ -39,7 +39,7 @@ Sheet {
             spacing: 6
             Repeater {
                 model: sheet.daemon.addresses
-                PillButton { required property string modelData; height: 26; glyph: "close"; text: modelData; onClicked: sheet.daemon.setAddresses(sheet.daemon.addresses.filter(a => a !== modelData)) }
+                PillButton { required property string modelData; height: Theme.px(26); glyph: "close"; text: modelData; onClicked: sheet.daemon.setAddresses(sheet.daemon.addresses.filter(a => a !== modelData)) }
             }
         }
         Row {
@@ -48,7 +48,7 @@ Sheet {
             TextBox { id: address; width: parent.width - plus.width - 8; label: qsTr("IP address"); onAccepted: plus.add() }
             PillButton {
                 id: plus
-                height: 40
+                height: Theme.px(40)
                 glyph: "add"
                 text: qsTr("Add")
                 enabled: sheet.daemon.isAddress(address.text)

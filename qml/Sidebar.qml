@@ -15,7 +15,7 @@ Item {
     ListView {
         acceptedButtons: Qt.NoButton // else a click while it still moves would only stop it
         id: list
-        anchors { fill: parent; topMargin: 46; bottomMargin: 60; leftMargin: 8; rightMargin: 8 }
+        anchors { fill: parent; topMargin: 32 + Theme.px(14); bottomMargin: 14 + Theme.px(46); leftMargin: 8; rightMargin: 8 }
         clip: true
         spacing: 2
         boundsBehavior: Flickable.StopAtBounds
@@ -27,20 +27,20 @@ Item {
             readonly property bool on: !side.app.compact && device !== null && device.id === side.app.device?.id
             readonly property bool first: index === 0 || side.group(side.devices[index - 1]) !== side.group(device)
             width: list.width
-            height: 56 + (first ? 28 : 0)
+            height: Theme.px(56) + (first ? Theme.px(28) : 0)
             Text {
                 visible: item.first
                 x: 10
-                y: 8
+                y: Theme.px(8)
                 text: side.group(item.device)
                 color: Theme.dim
-                font.pixelSize: 11
+                font.pixelSize: Theme.px(11)
                 font.weight: Font.DemiBold
             }
             Rectangle {
-                y: item.first ? 28 : 0
+                y: item.first ? Theme.px(28) : 0
                 width: parent.width
-                height: 56
+                height: Theme.px(56)
                 radius: 14
                 color: item.on ? Qt.alpha(Theme.accent, Theme.dark ? 0.24 : 0.16) : area.containsMouse ? Theme.hover : "transparent"
                 Accessible.role: Accessible.ListItem
@@ -57,32 +57,32 @@ Item {
                 Rectangle {
                     x: 10
                     anchors.verticalCenter: parent.verticalCenter
-                    width: 36
-                    height: 36
+                    width: Theme.px(36)
+                    height: width
                     radius: 12
                     color: item.device?.reachable ? Qt.alpha(Theme.accent, 0.2) : Theme.action
                     Glyph {
                         anchors.centerIn: parent
-                        size: 19
+                        size: Theme.px(19)
                         name: Say.glyph(item.device?.type)
                         color: item.device?.reachable ? Theme.accent : Theme.faint
                     }
                 }
                 Text {
-                    x: 56
-                    y: sub.visible ? 10 : (parent.height - height) / 2
-                    width: parent.width - x - (asks.visible ? 34 : 10)
+                    x: 20 + Theme.px(36)
+                    y: sub.visible ? Theme.px(10) : (parent.height - height) / 2
+                    width: parent.width - x - (asks.visible ? 24 + Theme.px(10) : 10)
                     elide: Text.ElideRight
                     text: item.device?.name ?? ""
                     textFormat: Text.PlainText
                     color: item.device?.reachable ? Theme.text : Theme.dim
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.px(13)
                     font.weight: Font.Medium
                 }
                 Battery {
                     visible: charge >= 0
-                    x: 56
-                    y: 31
+                    x: 20 + Theme.px(36)
+                    y: Theme.px(31)
                     charge: battery.values.hasBattery === false ? -1 : battery.values.charge ?? -1
                     charging: battery.values.isCharging ?? false
                     id: power
@@ -91,21 +91,21 @@ Item {
                     id: sub
                     visible: true
                     opacity: power.visible ? 0 : 1
-                    x: 56
-                    y: 30
+                    x: 20 + Theme.px(36)
+                    y: Theme.px(30)
                     width: parent.width - x - 10
                     elide: Text.ElideRight
                     text: !item.device ? "" : item.device.asked ? qsTr("Wants to pair") : item.device.asking ? qsTr("Waiting for an answer") : !item.device.paired ? qsTr("Not paired") : item.device.reachable ? qsTr("Connected") : qsTr("Out of reach")
                     color: item.device?.asked ? Theme.accent : Theme.dim
-                    font.pixelSize: 11
+                    font.pixelSize: Theme.px(11)
                 }
                 Rectangle {
                     id: asks
                     visible: item.device?.asked ?? false
                     anchors { right: parent.right; rightMargin: 14; verticalCenter: parent.verticalCenter }
-                    width: 10
-                    height: 10
-                    radius: 5
+                    width: Theme.px(10)
+                    height: width
+                    radius: width / 2
                     color: Theme.accent
                 }
                 MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: side.app.choose(item.device.id) }
@@ -117,22 +117,22 @@ Item {
         anchors.centerIn: parent
         width: parent.width - 40
         spacing: 8
-        Glyph { anchors.horizontalCenter: parent.horizontalCenter; name: "devices"; size: 34; color: Theme.faint }
-        Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap; text: qsTr("No devices yet"); color: Theme.dim; font.pixelSize: 13 }
+        Glyph { anchors.horizontalCenter: parent.horizontalCenter; name: "devices"; size: Theme.px(34); color: Theme.faint }
+        Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap; text: qsTr("No devices yet"); color: Theme.dim; font.pixelSize: Theme.px(13) }
     }
     Rectangle {
         anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 8 }
-        height: 46
+        height: Theme.px(46)
         radius: 14
         color: Theme.action
-        Glyph { id: here; x: 12; anchors.verticalCenter: parent.verticalCenter; size: 18; name: "desktop-windows"; color: Theme.dim }
+        Glyph { id: here; x: 12; anchors.verticalCenter: parent.verticalCenter; size: Theme.px(18); name: "desktop-windows"; color: Theme.dim }
         Text {
             anchors { left: here.right; leftMargin: 9; right: tools.left; rightMargin: 4; verticalCenter: parent.verticalCenter }
             elide: Text.ElideRight
             text: side.daemon.name
             textFormat: Text.PlainText
             color: Theme.text
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
         }
         Row {
             id: tools

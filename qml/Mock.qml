@@ -8,7 +8,7 @@ Item {
     property int charge: -1
     property bool charging: false
     property real level: Math.max(0, charge) // what is drawn
-    Behavior on level { NumberAnimation { duration: 700; easing.type: Easing.OutCubic } }
+    Behavior on level { NumberAnimation { duration: 700 * Theme.pace; easing.type: Easing.OutCubic } }
     property string network
     property int bars: -1
     property bool lit: true // reachable
@@ -34,7 +34,7 @@ Item {
         border.color: Theme.dark ? Qt.rgba(1, 1, 1, 0.26) : Qt.rgba(1, 1, 1, 0.4)
 
         SequentialAnimation on rotation {
-            running: mock.calling
+            running: mock.calling && Theme.pace > 0
             loops: 5
             NumberAnimation { to: 3; duration: 55 }
             NumberAnimation { to: -3; duration: 110 }

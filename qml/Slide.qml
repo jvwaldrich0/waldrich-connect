@@ -13,8 +13,8 @@ Item {
     readonly property real shown: dragging ? drag : held.running ? drag : Math.max(0, Math.min(1, value))
     property real drag: 0
     signal moved(real value)
-    implicitWidth: 120
-    implicitHeight: 20
+    implicitWidth: Theme.px(120)
+    implicitHeight: Theme.px(20)
     opacity: enabled ? 1 : 0.45
     activeFocusOnTab: true
     Accessible.role: Accessible.Slider
@@ -35,7 +35,7 @@ Item {
         height: area.containsMouse || slide.dragging || slide.activeFocus ? 7 : 5
         radius: height / 2
         color: slide.track
-        Behavior on height { NumberAnimation { duration: 110 } }
+        Behavior on height { NumberAnimation { duration: 110 * Theme.pace } }
         Rectangle {
             width: Math.max(parent.height, parent.width * slide.shown)
             height: parent.height
@@ -47,9 +47,9 @@ Item {
         visible: slide.enabled && (area.containsMouse || slide.dragging || slide.activeFocus)
         x: slide.shown * (parent.width - width)
         anchors.verticalCenter: parent.verticalCenter
-        width: 14
-        height: 14
-        radius: 7
+        width: Theme.px(14)
+        height: width
+        radius: width / 2
         color: "#ffffff"
         border.color: Qt.rgba(0, 0, 0, 0.2)
     }
