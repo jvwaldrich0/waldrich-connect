@@ -7,7 +7,7 @@ Item {
     property string name
     property string picture
     property bool group: false
-    property real size: 36
+    property real size: Theme.px(36)
     readonly property color tint: Say.color(name)
     implicitWidth: size
     implicitHeight: size

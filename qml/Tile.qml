@@ -8,8 +8,8 @@ Rectangle {
     property string text
     property bool active: false
     signal clicked
-    implicitWidth: 84
-    implicitHeight: 74
+    implicitWidth: Theme.px(84)
+    implicitHeight: Theme.px(74)
     radius: 16
     opacity: enabled ? 1 : 0.4
     color: active ? Qt.alpha(Theme.accent, 0.24) : area.pressed ? Theme.line : area.containsMouse ? Theme.hover : Theme.action
@@ -17,7 +17,7 @@ Rectangle {
     border.width: activeFocus ? 2 : 0
     border.color: Theme.accent
     activeFocusOnTab: true
-    Behavior on scale { NumberAnimation { duration: 90 } }
+    Behavior on scale { NumberAnimation { duration: 90 * Theme.pace } }
     Accessible.role: Accessible.Button
     Accessible.name: text
     Accessible.onPressAction: clicked()
@@ -25,16 +25,16 @@ Rectangle {
     Keys.onReturnPressed: clicked()
     Glyph {
         anchors.horizontalCenter: parent.horizontalCenter
-        y: 14
-        size: 22
+        y: Theme.px(14)
+        size: Theme.px(22)
         name: tile.glyph
         color: tile.active || area.containsMouse ? Theme.accent : Theme.text
     }
     Text {
         x: 4
-        y: 40
+        y: Theme.px(40)
         width: parent.width - 8
-        height: 30
+        height: Theme.px(30)
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: lineCount > 1 ? Text.AlignTop : Text.AlignVCenter
         wrapMode: Text.Wrap
@@ -44,7 +44,7 @@ Rectangle {
         text: tile.text
         textFormat: Text.PlainText
         color: Theme.text
-        font.pixelSize: 11
+        font.pixelSize: Theme.px(11)
     }
     MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: tile.clicked() }
 }

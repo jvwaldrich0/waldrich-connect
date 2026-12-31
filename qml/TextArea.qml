@@ -11,8 +11,8 @@ Rectangle {
     property int least: 38
     property bool enterSends: true
     signal accepted
-    implicitWidth: 200
-    implicitHeight: Math.max(least, Math.min(most, edit.implicitHeight + 18))
+    implicitWidth: Theme.px(200)
+    implicitHeight: Math.max(Theme.px(least), Math.min(Theme.px(most), edit.implicitHeight + 2 * Theme.px(9)))
     radius: 19
     color: Theme.field
     border.width: edit.activeFocus ? 1.5 : 1
@@ -21,7 +21,7 @@ Rectangle {
     Flickable {
         acceptedButtons: Qt.NoButton // else a click while it still moves would only stop it
         id: flick
-        anchors { fill: parent; leftMargin: 15; rightMargin: 12; topMargin: 9; bottomMargin: 9 }
+        anchors { fill: parent; leftMargin: 15; rightMargin: 12; topMargin: Theme.px(9); bottomMargin: Theme.px(9) }
         clip: true
         contentHeight: edit.implicitHeight
         boundsBehavior: Flickable.StopAtBounds
@@ -36,7 +36,7 @@ Rectangle {
             color: Theme.text
             selectionColor: Qt.alpha(Theme.accent, 0.5)
             selectedTextColor: Theme.text
-            font.pixelSize: 13
+            font.pixelSize: Theme.px(13)
             Accessible.role: Accessible.EditableText
             Accessible.name: box.hint
             onCursorRectangleChanged: {
@@ -66,7 +66,7 @@ Rectangle {
             text: box.hint
             textFormat: Text.PlainText
             color: Theme.faint
-            font.pixelSize: 13
+            font.pixelSize: Theme.px(13)
         }
     }
     HoverHandler { cursorShape: Qt.IBeamCursor }

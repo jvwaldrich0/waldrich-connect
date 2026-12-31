@@ -4,9 +4,9 @@ import QtQuick
 Rectangle {
     id: button
     signal clicked
-    width: 38
-    height: 38
-    radius: 19
+    width: Theme.px(38)
+    height: width
+    radius: width / 2
     opacity: enabled ? 1 : 0.4
     color: area.pressed ? Qt.darker(Theme.accent, 1.15) : area.containsMouse ? Qt.lighter(Theme.accent, 1.08) : Theme.accent
     activeFocusOnTab: true
@@ -17,6 +17,6 @@ Rectangle {
     Accessible.onPressAction: clicked()
     Keys.onSpacePressed: clicked()
     Keys.onReturnPressed: clicked()
-    Glyph { anchors.centerIn: parent; anchors.horizontalCenterOffset: 1; name: "send"; size: 18; color: "#ffffff" }
+    Glyph { anchors.centerIn: parent; anchors.horizontalCenterOffset: 1; name: "send"; size: Theme.px(18); color: Theme.accentText }
     MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: button.clicked() }
 }

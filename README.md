@@ -30,10 +30,10 @@ Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro), [Waldrich Cal
 
 ## Install
 
-You need KDE Connect, Qt 6.9 or later, KWindowSystem 6, KCoreAddons 6, CMake and a C++20 compiler. On Arch Linux:
+You need KDE Connect, Qt 6.9 or later, KConfig 6, KWindowSystem 6, KCoreAddons 6, CMake and a C++20 compiler. On Arch Linux:
 
 ```sh
-sudo pacman -S --needed base-devel git cmake kdeconnect qt6-declarative qt6-svg qt6-tools kwindowsystem kcoreaddons
+sudo pacman -S --needed base-devel git cmake kdeconnect qt6-declarative qt6-svg qt6-tools kconfig kwindowsystem kcoreaddons
 git clone https://github.com/jvwaldrich0/waldrich-connect
 cd waldrich-connect
 ./install.sh

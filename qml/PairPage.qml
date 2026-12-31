@@ -18,23 +18,23 @@ Item {
 
     Column {
         anchors.centerIn: parent
-        width: Math.min(400, parent.width)
+        width: Math.min(Theme.px(400), parent.width)
         spacing: 14
         Item {
             width: parent.width
-            height: Math.min(190, page.height * 0.36)
+            height: Math.min(Theme.px(190), page.height * 0.36)
             Rectangle { // waves, while it waits
                 id: wave
                 anchors.centerIn: parent
-                width: 150
-                height: 150
-                radius: 75
+                width: Theme.px(150)
+                height: width
+                radius: width / 2
                 visible: page.pairing
                 color: "transparent"
                 border.width: 2
                 border.color: Theme.accent
                 ParallelAnimation {
-                    running: page.pairing
+                    running: page.pairing && Theme.pace > 0
                     loops: Animation.Infinite
                     NumberAnimation { target: wave; property: "scale"; from: 0.7; to: 1.7; duration: 1700; easing.type: Easing.OutCubic }
                     NumberAnimation { target: wave; property: "opacity"; from: 0.5; to: 0; duration: 1700 }
@@ -49,7 +49,7 @@ Item {
             text: !page.device ? "" : !page.here ? qsTr("%1 is out of reach").arg(page.device.name) : page.device.asked ? qsTr("%1 wants to pair").arg(page.device.name) : page.device.asking ? qsTr("Accept on %1").arg(page.device.name) : qsTr("Pair with %1?").arg(page.device.name)
             textFormat: Text.PlainText
             color: Theme.text
-            font.pixelSize: 19
+            font.pixelSize: Theme.px(19)
             font.weight: Font.DemiBold
         }
         Text {
@@ -59,7 +59,7 @@ Item {
             lineHeight: 1.12
             text: !page.here ? qsTr("Open KDE Connect on it, and check that both are on the same network.") : page.pairing ? qsTr("The same key has to be on both screens.") : qsTr("Paired devices can share files, notifications, messages and more. Only pair with those you trust.")
             color: Theme.dim
-            font.pixelSize: 13
+            font.pixelSize: Theme.px(13)
         }
         Row { // the key, in groups that are easy to compare
             visible: page.pairing
@@ -70,11 +70,11 @@ Item {
                 Rectangle {
                     required property string modelData
                     width: key.implicitWidth + 28
-                    height: 46
+                    height: Theme.px(46)
                     radius: 14
                     color: Theme.action
                     border.color: Theme.line
-                    Text { id: key; anchors.centerIn: parent; text: parent.modelData; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 22; font.family: "monospace"; font.weight: Font.DemiBold; font.letterSpacing: 2 }
+                    Text { id: key; anchors.centerIn: parent; text: parent.modelData; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(22); font.family: "monospace"; font.weight: Font.DemiBold; font.letterSpacing: 2 }
                 }
             }
         }
@@ -86,7 +86,7 @@ Item {
             text: page.error
             textFormat: Text.PlainText
             color: Theme.danger
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
         }
         Row {
             anchors.horizontalCenter: parent.horizontalCenter

@@ -34,18 +34,18 @@ Card {
             required property int index
             readonly property var it: card.sinks[index] ?? ({})
             width: parent.width
-            height: 38
+            height: Theme.px(38)
             GlyphButton {
                 x: -4
-                y: 13
+                y: Theme.px(13)
                 glyph: sink.it.muted ? "volume-off" : "volume-up"
                 label: sink.it.muted ? qsTr("Unmute") : qsTr("Mute")
                 onClicked: remote.call("sendMuted", "sb", [sink.it.name, !sink.it.muted])
             }
-            Text { x: 30; width: parent.width - x; elide: Text.ElideRight; text: sink.it.description || sink.it.name || ""; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 12 }
+            Text { x: 2 + Theme.px(28); width: parent.width - x; elide: Text.ElideRight; text: sink.it.description || sink.it.name || ""; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(12) }
             Slide {
-                x: 30
-                y: 17
+                x: 2 + Theme.px(28)
+                y: Theme.px(17)
                 width: parent.width - x
                 live: true
                 label: sink.it.description ?? ""

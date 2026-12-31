@@ -70,18 +70,18 @@ Card {
 
     Item {
         width: parent.width
-        height: 84
+        height: Theme.px(84)
         Rectangle {
             visible: !cover.ready
-            width: 84
-            height: 84
+            width: Theme.px(84)
+            height: width
             radius: 14
             color: Qt.alpha(Theme.accent, 0.2)
-            Glyph { anchors.centerIn: parent; name: "music-note"; size: 36; color: Theme.accent }
+            Glyph { anchors.centerIn: parent; name: "music-note"; size: Theme.px(36); color: Theme.accent }
         }
-        Cover { id: cover; width: 84; height: 84; radius: 14; source: card.now.localAlbumArtUrl ?? "" }
+        Cover { id: cover; width: Theme.px(84); height: width; radius: 14; source: card.now.localAlbumArtUrl ?? "" }
         Column {
-            x: 98
+            x: 14 + Theme.px(84)
             width: parent.width - x
             anchors.verticalCenter: parent.verticalCenter
             spacing: 3
@@ -91,7 +91,7 @@ Card {
                 text: card.now.title || qsTr("Nothing playing")
                 textFormat: Text.PlainText
                 color: Theme.text
-                font.pixelSize: 16
+                font.pixelSize: Theme.px(16)
                 font.weight: Font.DemiBold
             }
             Text {
@@ -101,13 +101,13 @@ Card {
                 text: [card.now.artist, card.now.album].filter(t => t).join(" · ")
                 textFormat: Text.PlainText
                 color: Theme.dim
-                font.pixelSize: 12
+                font.pixelSize: Theme.px(12)
             }
             Item { width: 1; height: 3 }
             Rectangle { // which app
-                width: Math.min(parent.width, name.implicitWidth + (card.players.length > 1 ? 36 : 20))
-                height: 22
-                radius: 11
+                width: Math.min(parent.width, name.implicitWidth + (card.players.length > 1 ? 22 + Theme.px(14) : 20))
+                height: Theme.px(22)
+                radius: height / 2
                 color: pick.containsMouse && card.players.length > 1 ? Theme.hover : Theme.action
                 Text {
                     id: name
@@ -118,9 +118,9 @@ Card {
                     text: card.now.player ?? ""
                     textFormat: Text.PlainText
                     color: Theme.dim
-                    font.pixelSize: 11
+                    font.pixelSize: Theme.px(11)
                 }
-                Glyph { visible: card.players.length > 1; anchors { right: parent.right; rightMargin: 7; verticalCenter: parent.verticalCenter } size: 14; name: "keyboard-arrow-down"; color: Theme.dim }
+                Glyph { visible: card.players.length > 1; anchors { right: parent.right; rightMargin: 7; verticalCenter: parent.verticalCenter } size: Theme.px(14); name: "keyboard-arrow-down"; color: Theme.dim }
                 MouseArea {
                     id: pick
                     anchors.fill: parent
@@ -134,7 +134,7 @@ Card {
     Item {
         visible: card.length > 0
         width: parent.width
-        height: 34
+        height: Theme.px(34)
         Slide {
             width: parent.width
             enabled: card.now.canSeek ?? false
@@ -144,20 +144,20 @@ Card {
             onMoved: value => { card.at = value * card.length; player.set("position", Math.round(card.at)); }
             id: seek
         }
-        Text { y: 20; text: Say.clock(seek.dragging ? seek.drag * card.length : card.at); color: Theme.dim; font.pixelSize: 11; font.features: ({ "tnum": 1 }) }
-        Text { y: 20; anchors.right: parent.right; text: Say.clock(card.length); color: Theme.dim; font.pixelSize: 11; font.features: ({ "tnum": 1 }) }
+        Text { y: Theme.px(20); text: Say.clock(seek.dragging ? seek.drag * card.length : card.at); color: Theme.dim; font.pixelSize: Theme.px(11); font.features: ({ "tnum": 1 }) }
+        Text { y: Theme.px(20); anchors.right: parent.right; text: Say.clock(card.length); color: Theme.dim; font.pixelSize: Theme.px(11); font.features: ({ "tnum": 1 }) }
     }
     Item {
         width: parent.width
-        height: 40
+        height: Theme.px(40)
         Row {
             anchors.verticalCenter: parent.verticalCenter
             spacing: 6
-            GlyphButton { width: 36; height: 36; size: 24; tint: Theme.text; anchors.verticalCenter: parent.verticalCenter; glyph: "skip-previous"; label: qsTr("Previous"); onClicked: player.call("sendAction", "s", ["Previous"]) }
+            GlyphButton { width: Theme.px(36); height: width; size: Theme.px(24); tint: Theme.text; anchors.verticalCenter: parent.verticalCenter; glyph: "skip-previous"; label: qsTr("Previous"); onClicked: player.call("sendAction", "s", ["Previous"]) }
             Rectangle {
-                width: 40
-                height: 40
-                radius: 20
+                width: Theme.px(40)
+                height: width
+                radius: width / 2
                 color: play.pressed ? Qt.darker(card.bright, 1.15) : card.bright
                 activeFocusOnTab: true
                 border.width: activeFocus ? 2 : 0
@@ -167,10 +167,10 @@ Card {
                 Accessible.onPressAction: toggle()
                 Keys.onSpacePressed: toggle()
                 function toggle() { player.call("sendAction", "s", ["PlayPause"]); }
-                Glyph { anchors.centerIn: parent; size: 24; name: card.now.isPlaying ? "pause" : "play-arrow"; color: Theme.dark ? "#111114" : "#ffffff" }
+                Glyph { anchors.centerIn: parent; size: Theme.px(24); name: card.now.isPlaying ? "pause" : "play-arrow"; color: Theme.dark ? "#111114" : "#ffffff" }
                 MouseArea { id: play; anchors.fill: parent; onClicked: parent.toggle() }
             }
-            GlyphButton { width: 36; height: 36; size: 24; tint: Theme.text; anchors.verticalCenter: parent.verticalCenter; glyph: "skip-next"; label: qsTr("Next"); onClicked: player.call("sendAction", "s", ["Next"]) }
+            GlyphButton { width: Theme.px(36); height: width; size: Theme.px(24); tint: Theme.text; anchors.verticalCenter: parent.verticalCenter; glyph: "skip-next"; label: qsTr("Next"); onClicked: player.call("sendAction", "s", ["Next"]) }
         }
         Row {
             anchors { right: parent.right; verticalCenter: parent.verticalCenter }
@@ -189,7 +189,7 @@ Card {
                 }
             }
             Slide {
-                width: Math.min(120, card.width - 230)
+                width: Math.min(Theme.px(120), card.width - Theme.px(230))
                 anchors.verticalCenter: parent.verticalCenter
                 live: true
                 label: qsTr("Volume")

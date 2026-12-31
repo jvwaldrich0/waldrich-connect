@@ -7,9 +7,9 @@ Flickable {
     id: page
     required property var app
     readonly property var device: app.device
-    readonly property bool wide: width >= 660
+    readonly property bool wide: width >= Theme.px(660)
     readonly property int gap: 12
-    readonly property int side: wide ? Math.min(330, Math.max(276, width * 0.36)) : width
+    readonly property int side: wide ? Math.min(Theme.px(330), Math.max(Theme.px(276), width * 0.36)) : width
     contentHeight: wide ? Math.max(left.height, right.height) : left.height + gap + right.height
     boundsBehavior: Flickable.StopAtBounds
     clip: true
@@ -78,10 +78,10 @@ Flickable {
             readonly property int charge: battery.values.hasBattery === false ? -1 : battery.values.charge ?? -1
             Item {
                 width: parent.width
-                height: page.wide ? 236 : 168
+                height: Theme.px(page.wide ? 236 : 168)
                 Mock {
                     id: mock
-                    width: page.wide ? parent.width : Math.min(parent.width * 0.42, 190)
+                    width: page.wide ? parent.width : Math.min(parent.width * 0.42, Theme.px(190))
                     height: parent.height
                     type: page.device?.type ?? "phone"
                     charge: hero.charge
@@ -106,17 +106,17 @@ Flickable {
                 property string name
                 property string value
                 width: parent.width
-                height: 34
-                Glyph { anchors.verticalCenter: parent.verticalCenter; size: 20; name: parent.glyph; color: Theme.dim }
-                Text { x: 32; text: parent.name; color: Theme.dim; font.pixelSize: 11 }
-                Text { x: 32; y: 15; width: parent.width - x; elide: Text.ElideRight; text: parent.value; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 13; font.weight: Font.Medium }
+                height: Theme.px(34)
+                Glyph { anchors.verticalCenter: parent.verticalCenter; size: Theme.px(20); name: parent.glyph; color: Theme.dim }
+                Text { x: 12 + Theme.px(20); text: parent.name; color: Theme.dim; font.pixelSize: Theme.px(11) }
+                Text { x: 12 + Theme.px(20); y: Theme.px(15); width: parent.width - x; elide: Text.ElideRight; text: parent.value; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(13); font.weight: Font.Medium }
             }
         }
         Grid {
             id: grid
             width: parent.width
             spacing: 8
-            columns: page.wide ? 3 : Math.max(3, Math.floor((width + spacing) / 104))
+            columns: page.wide ? 3 : Math.max(3, Math.floor((width + spacing) / Theme.px(104)))
             Repeater {
                 model: page.actions.length
                 Tile {

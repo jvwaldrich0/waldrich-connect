@@ -9,8 +9,8 @@ Rectangle {
     property bool tight: false
     signal picked(string id)
     implicitWidth: row.width + 6
-    implicitHeight: 34
-    radius: 17
+    implicitHeight: Theme.px(34)
+    radius: height / 2
     color: Theme.action
     Row {
         id: row
@@ -22,9 +22,9 @@ Rectangle {
                 id: tab
                 required property var modelData
                 readonly property bool on: modelData.id === tabs.current
-                width: label.visible ? label.x + label.implicitWidth + 14 : 40
-                height: 28
-                radius: 14
+                width: label.visible ? label.x + label.implicitWidth + 14 : 24 + Theme.px(16)
+                height: Theme.px(28)
+                radius: height / 2
                 color: on ? (Theme.dark ? Qt.rgba(1, 1, 1, 0.14) : "#ffffff") : area.containsMouse ? Theme.hover : "transparent"
                 border.width: activeFocus ? 2 : 0
                 border.color: Theme.accent
@@ -35,15 +35,15 @@ Rectangle {
                 Accessible.onPressAction: tabs.picked(modelData.id)
                 Keys.onSpacePressed: tabs.picked(modelData.id)
                 Keys.onReturnPressed: tabs.picked(modelData.id)
-                Glyph { x: label.visible ? 11 : 12; anchors.verticalCenter: parent.verticalCenter; size: 16; name: tab.modelData.glyph; color: tab.on ? Theme.accent : Theme.dim }
+                Glyph { x: label.visible ? 11 : 12; anchors.verticalCenter: parent.verticalCenter; size: Theme.px(16); name: tab.modelData.glyph; color: tab.on ? Theme.accent : Theme.dim }
                 Text {
                     id: label
                     visible: !tabs.tight || tab.on
-                    x: 33
+                    x: 17 + Theme.px(16)
                     anchors.verticalCenter: parent.verticalCenter
                     text: tab.modelData.name
                     color: tab.on ? Theme.text : Theme.dim
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.px(12)
                     font.weight: Font.Medium
                 }
                 MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: tabs.picked(tab.modelData.id) }

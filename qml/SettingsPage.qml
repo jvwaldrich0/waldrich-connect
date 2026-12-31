@@ -72,20 +72,20 @@ Flickable {
                     width: parent.width
                     height: head.height + (open ? extra.height + 14 : 0)
                     clip: true
-                    Behavior on height { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
+                    Behavior on height { NumberAnimation { duration: 150 * Theme.pace; easing.type: Easing.OutCubic } }
                     Rectangle { visible: row.index > 0; width: parent.width; height: 1; color: Theme.line; opacity: 0.6 }
                     Item {
                         id: head
                         width: parent.width
-                        height: Math.max(54, names.height + 18)
+                        height: Math.max(Theme.px(54), names.height + 18)
                         Column {
                             id: names
                             x: 2
-                            width: parent.width - 60 - (tune.visible ? 34 : 0)
+                            width: parent.width - 60 - (tune.visible ? 6 + Theme.px(28) : 0)
                             anchors.verticalCenter: parent.verticalCenter
                             spacing: 2
-                            Text { width: parent.width; wrapMode: Text.Wrap; text: row.modelData.name; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 13; font.weight: Font.Medium }
-                            Text { width: parent.width; wrapMode: Text.Wrap; text: row.modelData.about; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 11 }
+                            Text { width: parent.width; wrapMode: Text.Wrap; text: row.modelData.name; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(13); font.weight: Font.Medium }
+                            Text { width: parent.width; wrapMode: Text.Wrap; text: row.modelData.about; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(11) }
                         }
                         GlyphButton { id: tune; visible: row.more !== null; anchors { right: onoff.left; rightMargin: 8; verticalCenter: parent.verticalCenter } glyph: "tune"; label: qsTr("Options"); active: row.open; onClicked: page.expanded = row.open ? "" : row.modelData.id }
                         Toggle { id: onoff; anchors { right: parent.right; verticalCenter: parent.verticalCenter } on: row.on; label: row.modelData.name; onToggled: on => page.daemon.setPlugin(page.id, row.modelData.id, on) }
@@ -132,8 +132,8 @@ Flickable {
         readonly property var slot: parent
         default property alias control: place.data
         width: parent?.width ?? 0
-        height: Math.max(32, name.height + 10)
-        Text { id: name; anchors.verticalCenter: parent.verticalCenter; width: parent.width - place.width - 12; wrapMode: Text.Wrap; text: parent.slot?.modelData.name ?? ""; color: Theme.text; font.pixelSize: 12 }
+        height: Math.max(Theme.px(32), name.height + 10)
+        Text { id: name; anchors.verticalCenter: parent.verticalCenter; width: parent.width - place.width - 12; wrapMode: Text.Wrap; text: parent.slot?.modelData.name ?? ""; color: Theme.text; font.pixelSize: Theme.px(12) }
         Item { id: place; anchors { right: parent.right; verticalCenter: parent.verticalCenter } width: childrenRect.width; height: childrenRect.height }
     }
     Component { id: yesNo; Named { id: it; Toggle { on: it.slot?.value ?? false; label: it.slot?.modelData.name ?? ""; onToggled: on => page.write(it.slot.plugin, it.slot.modelData.key, on) } } }
@@ -142,7 +142,7 @@ Flickable {
         id: number
         Named {
             id: it
-            TextBox { width: 120; implicitHeight: 32; numeric: true; unit: it.slot?.modelData.unit ?? ""; text: it.slot?.value ?? ""; onAccepted: page.write(it.slot.plugin, it.slot.modelData.key, Number(text)); input.onEditingFinished: if (text !== "" && Number(text) !== it.slot.value) page.write(it.slot.plugin, it.slot.modelData.key, Number(text)) }
+            TextBox { width: Theme.px(120); implicitHeight: Theme.px(32); numeric: true; unit: it.slot?.modelData.unit ?? ""; text: it.slot?.value ?? ""; onAccepted: page.write(it.slot.plugin, it.slot.modelData.key, Number(text)); input.onEditingFinished: if (text !== "" && Number(text) !== it.slot.value) page.write(it.slot.plugin, it.slot.modelData.key, Number(text)) }
         }
     }
     Component { id: folder; Named { id: it; PillButton { glyph: "folder-open"; text: (it.slot?.value ?? "").replace(/^\/home\/[^/]+/, "~"); onClicked: page.app.chooseFolder(path => page.write(it.slot.plugin, it.slot.modelData.key, path)) } } }
@@ -168,7 +168,7 @@ Flickable {
             }
             width: parent?.width ?? 0
             spacing: 6
-            Text { width: parent.width; wrapMode: Text.Wrap; text: qsTr("The device can run these on this computer:"); color: Theme.dim; font.pixelSize: 12 }
+            Text { width: parent.width; wrapMode: Text.Wrap; text: qsTr("The device can run these on this computer:"); color: Theme.dim; font.pixelSize: Theme.px(12) }
             Repeater {
                 model: Object.keys(editor.all)
                 Rectangle {
@@ -176,11 +176,11 @@ Flickable {
                     required property string modelData
                     readonly property var it: editor.all[modelData] ?? ({ name: "", command: "" })
                     width: editor.width
-                    height: 46
+                    height: Theme.px(46)
                     radius: 12
                     color: Theme.row
-                    Text { x: 12; y: 7; width: parent.width - 90; elide: Text.ElideRight; text: command.it.name; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 13 }
-                    Text { x: 12; y: 25; width: parent.width - 90; elide: Text.ElideRight; text: command.it.command; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 11; font.family: "monospace" }
+                    Text { x: 12; y: Theme.px(7); width: parent.width - 34 - 2 * Theme.px(28); elide: Text.ElideRight; text: command.it.name; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(13) }
+                    Text { x: 12; y: Theme.px(25); width: parent.width - 34 - 2 * Theme.px(28); elide: Text.ElideRight; text: command.it.command; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(11); font.family: "monospace" }
                     Row {
                         anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
                         GlyphButton { glyph: "edit"; label: qsTr("Edit"); onClicked: page.app.editCommand(command.it, (name, text) => editor.change(command.modelData, name, text)) }
